@@ -280,7 +280,11 @@ class ServerState:
                     return False
                 return True
             # Reuse mimi for encoding voice prompt and then reset it before conversation starts
-            await self.lm_gen.step_system_prompts_async(self.mimi, is_alive=is_alive)
+            clog.log("info", "starting system prompt processing (this may take a while on CPU)...")
+            # Run blocking torch inference in a thread so it doesn't block the event loop
+            await asyncio.get_event_loop().run_in_executor(
+                None, self.lm_gen.step_system_prompts, self.mimi
+            )
             self.mimi.reset_streaming()
             clog.log("info", "done with system prompts")
             # Send the handshake.

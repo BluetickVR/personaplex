@@ -183,3 +183,9 @@ mlx-trace.json
 # Include everything in assets
 !assets/
 !assets/**
+
+# macOS
+.DS_Store
+
+# Test files
+test_server.py

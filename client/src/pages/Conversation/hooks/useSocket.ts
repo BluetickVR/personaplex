@@ -101,7 +101,7 @@ export const useSocket = ({
       return;
     }
     const intervalId = setInterval(() => {
-      if (lastMessageTime.current && Date.now() - lastMessageTime.current > 10000) {
+      if (lastMessageTime.current && Date.now() - lastMessageTime.current > 600000) {
         console.log("closing socket due to inactivity", socketRef.current);
         socketRef.current?.close();
         // onDisconnect();
